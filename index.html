@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOGIKAGILA - Kuis Tebak Alasan Absurd</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <header>
+            <h1>🧠 LOGIKAGILA 🧠</h1>
+            <p>Uji Seberapa Waras Otakmu Menghadapi Logika Gila!</p>
+            <button id="music-toggle" class="control-btn" onclick="toggleMusic()">🎵 Musik: OFF</button>
+        </header>
+
+        <div id="main-menu" class="menu-box">
+            <h2>PILIH LEVEL</h2>
+            <div class="level-grid">
+                <button id="btn-lvl-1" class="lvl-btn active" onclick="selectLevel(1)">Lvl 1</button>
+                <button id="btn-lvl-2" class="lvl-btn locked" disabled onclick="selectLevel(2)">🔒</button>
+                <button id="btn-lvl-3" class="lvl-btn locked" disabled onclick="selectLevel(3)">🔒</button>
+                <button id="btn-lvl-4" class="lvl-btn locked" disabled onclick="selectLevel(4)">🔒</button>
+                <button id="btn-lvl-5" class="lvl-btn locked" disabled onclick="selectLevel(5)">🔒</button>
+                <button id="btn-lvl-6" class="lvl-btn locked" disabled onclick="selectLevel(6)">🔒</button>
+                <button id="btn-lvl-7" class="lvl-btn locked" disabled onclick="selectLevel(7)">🔒</button>
+                <button id="btn-lvl-8" class="lvl-btn locked" disabled onclick="selectLevel(8)">🔒</button>
+                <button id="btn-lvl-9" class="lvl-btn locked" disabled onclick="selectLevel(9)">🔒</button>
+                <button id="btn-lvl-10" class="lvl-btn locked" disabled onclick="selectLevel(10)">🔒</button>
+            </div>
+
+            <div id="question-select-area">
+                <h3 id="quest-select-title">Pilih Soal (Level 1):</h3>
+                <div id="question-grid" class="question-grid">
+                    </div>
+            </div>
+
+            <div class="menu-actions">
+                <button class="action-btn play" onclick="goToGame()">MULAI BERMAIN</button>
+                <button class="action-btn info" onclick="toggleHowTo()">CARA BERMAIN</button>
+            </div>
+            <div id="how-to-box" class="hide font-small">
+                <p><strong>Aturan Main:</strong> Jawab pertanyaan sesuka hatimu tapi ikuti logika pembuat kuis. Jawaban benar memberimu 5 Koin. Gunakan koin untuk membeli huruf bantuan jika buntu!</p>
+            </div>
+
+        </div>
+
+        <div id="game-screen" class="menu-box hide">
+            <div class="status-bar">
+                <div>🏆 Skor: <span id="score">0</span></div>
+                <div>🪙 Koin: <span id="coins">0</span></div>
+                <div>HP: <span id="lives">❤️❤️❤️</span></div>
+            </div>
+
+            <div id="q-box" class="question-box">
+                <div id="question-number">LEVEL 1 • SOAL 1</div>
+                <div id="question">Memuat pertanyaan gila...</div>
+                <div id="word-clue">_ _ _ _ _</div>
+            </div>
+
+            <div id="input-area" class="input-container">
+                <input type="text" id="answer-input" placeholder="Ketik jawabanmu di sini..." autocomplete="off">
+                <button id="submit-btn" class="game-btn check">JAWAB</button>
+            </div>
+
+            <div id="action-area" class="button-grid">
+                <button id="hint-btn" class="game-btn tool-btn">💡 Bocoran Tipis</button>
+                <button id="reveal-btn" class="game-btn tool-btn">🪙 Beli Huruf (-5 Koin)</button>
+            </div>
+
+            <div id="feedback" class="feedback-box"></div>
+
+            <button class="action-btn back-btn" onclick="goToMenu()">Kembali ke Menu</button>
+        </div>
+    </div>
+
+    <audio id="backsound" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"></audio>
+    <audio id="sfx-correct" src="https://actions.google.com/sounds/v1/cartoon/slide_whistle_up.ogg"></audio>
+    <audio id="sfx-wrong" src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"></audio>
+
+    <script src="script.js"></script>
+
+    <!-- Di dalam file index.html, letakkan ini sebelum penutup </body> -->
+<footer class="footer-creator">
+    <div class="footer-line"></div>
+    <p>Created by <strong>Shiro</strong> &copy; 2026  </p>
+</footer>
+
+</body>
+</html>
